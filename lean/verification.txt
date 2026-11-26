@@ -1,0 +1,36 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Toolchain: leanprover/lean4:v4.19.0. Fresh project objects, trust level 0.
+'Ranking.Blocks.unique_blocks_iff' depends on axioms: [propext, Quot.sound]
+'Ranking.Blocks.heads_word' depends on axioms: [propext]
+'Ranking.Blocks.packed_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Blocks.lean  SHA256 18eb9abd8bbde4ff2529dfc7537e632792c0355d265e5fcd7498ba647f1f1edc
+'Ranking.Alphabet.mem_layouts' depends on axioms: [propext, Quot.sound]
+'Ranking.Alphabet.nodup_layouts' depends on axioms: [propext, Quot.sound]
+'Ranking.Alphabet.alphabet_product' depends on axioms: [propext, Quot.sound]
+'Ranking.Alphabet.word_inventory' depends on axioms: [propext, Quot.sound]
+'Ranking.Alphabet.rank_words' depends on axioms: [propext, Quot.sound]
+PASS Alphabet.lean  SHA256 22c3d80096a817f470b3764e90189d3f09369a65021602188fb5c88870f103f6
+'Ranking.Content.product_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Content.lean  SHA256 15ac1a8528c65a16c15ca54d20d8e5686e89622a398a7fda81f08932e07cafc2
+'Ranking.RankCount.fixed_content_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.RankCount.worked_polynomial' depends on axioms: [propext, Quot.sound]
+PASS RankCount.lean  SHA256 11bd729dc7615524997829ac100b923eda179fcf2df0b621a53b6864ac713713
+'Ranking.Rows.mem_contents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Rows.length_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Rows.lean  SHA256 ccb5144a076c338a442b3db1b7d4bb7d0ebae746811e99872e396db15d83643a
+'Ranking.Layers.signed_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Layers.next_step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Layers.normalized_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Layers.variance_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Layers.lean  SHA256 06c7da7ff08a821336ef83256fee6d0e11416d640e94f728dd362dec70b1fe99
+'Ranking.PartitionModel.partition_signed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.PartitionModel.partition_variance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PartitionModel.lean  SHA256 e5e9de2e0a81633a357d54335ff62a3fd10eba7e80eb5ac31ff1046f8a33a157
+'Ranking.Stability.log_sum_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Stability.shift_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Stability.differential_factor_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Stability.lean  SHA256 96c6f6142c5086c2c9e29683256eb6a17f2f345e0fc04e5123125af7d822246f
+'Ranking.Peak.no_return_of_deep_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Peak.lean  SHA256 033ed98f267919b18fef2282f667826601ae830924b83d0d74563fd57e58e42a
+PASS StrictlyFlattened.lean  SHA256 ae3333c6392a2c071fc01bda135e8deb468ce0127f046b74f2ce49474af12d5f
+All 10 modules passed.

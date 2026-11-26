@@ -1,0 +1,3 @@
+# Keep the exact source bytes recorded by the Lean verification log.
+lean/*.lean -text
+*.pdf binary

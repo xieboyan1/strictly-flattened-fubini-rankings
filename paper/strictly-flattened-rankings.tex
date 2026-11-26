@@ -1,0 +1,666 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.1in}
+\setlength{\oddsidemargin}{0.2in}
+\setlength{\textheight}{9in}
+\setlength{\topmargin}{-0.57in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\up}{^{\uparrow}}
+\newcommand{\one}{\boldsymbol{1}}
+\DeclareMathOperator{\des}{des}
+\title{Run polynomials of strictly flattened Fubini rankings}
+% Supply the submitting authors' names and affiliations here.
+\author{}
+\date{}
+\makeatletter
+\renewcommand{\maketitle}{\begin{center}{\LARGE\bfseries\@title\par}%
+\ifx\@author\@empty\else\vskip .7em{\large\@author\par}\fi\end{center}\vskip .4em}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+A strictly flattened Fubini ranking has maximal strictly increasing runs whose first entries increase strictly. For every admissible sequence of rank multiplicities, we prove that the run polynomial has only real, nonpositive zeros. Its coefficients are therefore log-concave and unimodal. We give a recurrence computing all coefficients in cubic arithmetic time in the number of distinct ranks, and read the two endpoints of their support from the multiplicities. The recurrence comes from lifting Claesson's set-partition bijection through right-to-left standardization. A differential form of the recurrence preserves bivariate real stability. Summing over contents gives a product formula for length, runs and distinct ranks and proves the two enumerative conjectures of Barrese, Elder, Harris and Simpson with the indices dictated by their tables.
+\end{abstract}
+
+\section{Ranks and runs}
+A Fubini ranking records competition ranks with ties. If the occupied ranks have multiplicities $a_0,\ldots,a_h$ in increasing order, their values are $1,1+a_0,\ldots,1+a_0+\cdots+a_{h-1}$. Replacing them by $0,\ldots,h$ gives a word using the whole alphabet. The multiplicities recover the original ranks, so this replacement is a bijection preserving all comparisons. We use this zero-based convention for packed words.
+
+A \emph{run} is a maximal contiguous strictly increasing subword. In a \emph{strictly flattened} word, the first entries of the runs increase strictly. For example, the competition ranking $1,2,2,4,6,4$ packs to $01\,|\,123\,|\,2$. Its three run heads are $0,1,2$. The vertical bars mark maximal strict runs.
+Barrese, Elder, Harris and Simpson~\cite{BEHS} ask for the distribution of runs in this class. Their Table~2 and Conjectures~4.3 and~4.4 single out the total number and the maximum-run entries in odd lengths. We give formulas for both, with indices set by the definitions, and retain the number of distinct ranks in each.
+
+The ordinary block decomposition already occurs, on reversing the word, in Claesson's bijection for permutations avoiding the vincular pattern $1\!-\!23$~\cite[Prop.~2, second proof]{Claesson}. Nabawanda, Rakotondrajao and Bamunoba~\cite[Prop.~16 and Thm.~19]{NRB} give it for flattened permutations and identify the nonsingleton blocks with the runs after the first. Standardization with ties broken from right to left~\cite{CC} transfers the decomposition to our words. We evaluate the resulting weights on a fixed alphabet, then impose full support. For fixed multiplicities, Theorem~\ref{bounds} constructs a ranking for every run count between two explicit endpoints. Theorems~\ref{exact} and~\ref{zeros} compute the coefficients between those endpoints and prove real-rootedness. Sections~\ref{aggregates} and~\ref{lengthonly} study the sums over contents, including a recurrence for the length rows and bounds on the locations of their peaks. The first-kind Stirling diagonal of Gessel and Stanley~\cite{GS} evaluates the coefficient at the maximum run count in odd length.
+
+\section{A factorization on a fixed alphabet}
+Write $[m]=\{1,\ldots,m\}$, with $[0]=\varnothing$. Temporarily allow unused letters in $[m]$ and require the first letter of the full word to be a unique $0$. Every nonempty strictly flattened packed word has this property. Indeed, every run head is smaller than all subsequent letters, both in its own run and in all later runs.
+
+\begin{lemma}\label{blocks}
+On $\{0\}\cup[m]$ these words are in bijection with a set $Y\subseteq[m]$ and, for each $y\in Y$, a subset $D_y\subseteq\{y,\ldots,m\}$. In increasing order of $y$, concatenate the blocks $D_y\up y$ after the initial zero, where $D_y\up$ lists the elements of $D_y$ in increasing order. The word has $1+|\{y:D_y\ne\varnothing\}|$ runs.
+\end{lemma}
+\begin{proof}
+Delete the zero. Replace the letters by $1,2,\ldots$ in increasing order of value, breaking ties from right to left. For positions $i<j$, the standardized entries increase exactly when the original entries increase strictly. This preserves strict right-to-left minima and all run boundaries. In the standardized suffix every descent bottom is smaller than all later entries. Equivalently, the suffix avoids $\underline{32}1$, where the first two pattern positions must be adjacent. Conversely, prepending a new minimum to any such avoiding permutation gives an ordinary flattened permutation.
+
+Reverse the block construction of \cite[Prop.~2]{Claesson} and cut the standardized suffix after its right-to-left minima. Its block terminals increase, the prefix of each block increases, and each prefix entry is greater than its terminal. Returning to the original letters keeps the first two comparisons strict, because both compare earlier positions to later ones in increasing order. The last comparison becomes weak, since a prefix entry precedes its smaller standardized terminal. Thus the prefix of a block ending in $y$ is an increasing subset of $\{y,\ldots,m\}$.
+
+Conversely, every block terminal is smaller than every letter in later blocks. No earlier letter of the same block is a strict right-to-left minimum, because the terminal is at most that letter. The cut rule therefore recovers precisely the chosen blocks. Transitions between blocks are strict ascents. Within a block a weak descent occurs exactly when $D_y$ is nonempty, and then lands on $y$. These run heads follow $0$ in strictly increasing order. The empty family gives the word $0$.
+\end{proof}
+
+\section{Counting by length, runs and support}
+Let $f_{n,r,h}$ be the number of strictly flattened rankings of length $n$ with $r$ runs and $h+1$ distinct ranks. Set
+\[
+ P_m(x,t)=\prod_{i=1}^m
+ \left(1+x\bigl[1+t((1+x)^i-1)\bigr]\right),\qquad P_0=1.
+\]
+\begin{theorem}\label{main}
+For $n,r\ge1$ and $h\ge0$,
+\begin{equation}\label{finite}
+ f_{n,r,h}=[x^{n-1}t^{r-1}]
+ \sum_{m=0}^h(-1)^{h-m}\binom{h}{m}P_m(x,t).
+\end{equation}
+Equivalently, if $F(x,t,u)=\sum_{n,r,h} f_{n,r,h}x^{n-1}t^{r-1}u^h$, then
+\begin{equation}\label{support}
+ F(x,t,u)=\frac{1}{1+u}\sum_{m\ge0}
+ \left(\frac{u}{1+u}\right)^m P_m(x,t).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For a candidate terminal $y$, put $i=m-y+1$. An absent block contributes $1$, a singleton contributes $x$, and a block with a nonempty subset contributes $xt((1+x)^i-1)$. The subsets for distinct terminals can be chosen independently. Lemma~\ref{blocks} gives $P_m$ after multiplication.
+
+Write $Q_h=\sum_{n,r}f_{n,r,h}x^{n-1}t^{r-1}$. A packed suffix on $h$ distinct letters has $\binom{m}{h}$ order-preserving relabelings into $[m]$. Thus $P_m=\sum_{h=0}^m\binom{m}{h}Q_h$, and binomial inversion gives~\eqref{finite}. Summing against $(1-z)z^m$ sends $\binom{m}{h}$ to $(z/(1-z))^h$. Take $z=u/(1+u)$ to obtain~\eqref{support}. This substitution is formal at $u=0$. For each fixed power $x^d$, only $h\le d$ occurs in $Q_h$, so $[x^d]P_m$ grows at most polynomially in $m$. In particular $u=1$ is also valid coefficientwise.
+\end{proof}
+
+The connection with the two-sided descent distribution is exact. Write $\mathcal A_d$ for the $\underline{32}1$-avoiding permutations on $[d]$, $b(\sigma)=\des(\sigma^{-1})$, and $E_d(t,v)=\sum_{\sigma\in\mathcal A_d}t^{\des(\sigma)}v^{b(\sigma)}$. Put $E_0=1$. The standardization fibers of Cerbai and Claesson~\cite[Lemma~5.2 and Prop.~6.3]{CC} give
+\[
+ [x^d]F(x,t,u)=u^d E_d(t,1+u^{-1}).
+\]
+Indeed, arbitrary subsets of the $b(\sigma)$ inverse descents may be merged, each merge reducing the number of distinct letters by one. Before full support is imposed, the corresponding finite-alphabet identity is
+\[
+ [x^d]P_m(x,t)=\sum_{\sigma\in\mathcal A_d}
+        t^{\des(\sigma)}\binom{m+b(\sigma)}{d}.
+\]
+In increasing order of standardized value, the assigned letters form a weakly increasing sequence in $[m]$, strict at the $d-1-b(\sigma)$ inverse ascents for $d>0$. This gives the binomial factor by the usual chain count for labeled $P$-partitions~\cite[Sec.~3.15]{Stanley}. Thus a two-sided descent enumerator for this precise avoidance class gives the three-parameter distribution by substitution, and the substitution is invertible. Pan's enumerator on the same class~\cite{Pan} weights inversions. For example, $2341$ and $2413$ each have three inversions and one descent, but have one and two inverse descents, respectively.
+
+Setting $u=t=1$ gives
+\[
+ \sum_{n\ge1}s_n x^{n-1}
+ =\sum_{m\ge0}2^{-m-1}\prod_{i=1}^m(1+x(1+x)^i),
+ \qquad s_n=\sum_{r,h} f_{n,r,h}.
+\]
+The series on the right was recorded by Hanna in 2020~\cite{OEIS}. The shift on the left counts the suffix after deletion of the unique minimum. For example its $x^2$ coefficient is $3$, whereas $s_2=1$ and $s_3=3$. This specifies the indexing in \cite[Conj.~4.3]{BEHS}.
+
+For prescribed reduced content $\alpha=(a_0,\ldots,a_h)$ of total size $n$, standardize the full word, including its minimum. Write $\mathcal R_n$ for the ordinary flattened permutations and $J_\alpha$ for $[n-1]$ with the proper partial sums of $\alpha$ removed. With $D_\pi=\operatorname{Des}(\pi^{-1})$, the run enumerator for this content is exactly
+\[
+ \sum_{\substack{\pi\in\mathcal R_n\\
+                  J_\alpha\subseteq D_\pi}}
+       t^{\des(\pi)},
+\]
+with the exponent counting runs after the first. Indeed, the forced merges are precisely the indices in $J_\alpha$; all other boundaries are retained. This condition uses the positions of the inverse descents. If the minimum occurs more than once the count is zero. With content $(1,a_1,\ldots,a_h)$, the block description gives the count over all run numbers as
+\begin{equation}\label{content}
+ \sum_{Y\subseteq[h]}\prod_{i=1}^h
+ \binom{|Y\cap[i]|}{a_i-\one_{\{i\in Y\}}}.
+\end{equation}
+Here a binomial coefficient is zero outside its usual range. One copy of $i$ is reserved for the terminal if $i\in Y$. Its other copies must be placed in distinct subsets $D_y$ with $y\le i$, and different letters can be assigned independently. In particular the count is positive precisely when $a_i\le i+1$ for every $i$. Necessity follows from the binomial factors, and $Y=[h]$ proves sufficiency. This recovers the support criterion of \cite[Thm.~4.2]{BEHS}.
+
+\subsection*{The attainable run counts at fixed content}
+\begin{theorem}\label{bounds}
+Let $(1,a_1,\ldots,a_h)$ be admissible and put $A=\max(1,a_1,\ldots,a_h)$. Write $S_i=\sum_{j=i+1}^h a_j$ for $0\le i\le h$, so $S_h=0$. There is a ranking of this content with exactly $r$ runs if and only if
+\begin{equation}\label{interval}
+ A\ \le\ r\ \le\ 1+\min_{0\le i\le h}
+                  \left(i+\left\lfloor S_i/2\right\rfloor\right).
+\end{equation}
+Both endpoints can be computed in one pass through the multiplicities.
+\end{theorem}
+\begin{proof}
+Call a block active if its prefix $D_y$ is nonempty. A ranking with $r$ runs has $k=r-1$ active blocks by Lemma~\ref{blocks}. At most $i$ of their distinct terminals can be at most $i$. Each remaining active block uses at least two copies of letters greater than $i$, one as terminal and one in its prefix. The blocks are disjoint in position, so $k\le i+\lfloor S_i/2\rfloor$ for every $i$.
+
+A strict run contains each rank at most once~\cite[proof of Thm.~4.2]{BEHS}, so $r\ge A$. To attain $r=A$, take every letter $1,\ldots,h$ as a terminal and place letter $i$ in each of $D_1,\ldots,D_{a_i-1}$. These prefixes are eligible since $a_i-1\le i$. Exactly $A-1$ prefixes become nonempty. This also covers $h=0$.
+
+Now let $k+1$ be any integer in \eqref{interval} greater than $A$, so $A\le k\le h$. Take precisely $1,\ldots,k$ as terminals and reserve one copy of each. We shall make all $k$ blocks active. For any $y\in[k]$, the bound in \eqref{interval} at $i=y-1$ gives
+\[
+ S_{y-1}\ge 2(k-y+1).
+\]
+Of these copies of letters at least $y$, exactly $k-y+1$ were reserved as terminals. Thus at least $k-y+1$ are available as prefix entries. Visit the terminals from $k$ down to $1$. On reaching $y$, at most $k-y$ of those copies have been used to start the higher prefixes, so one can choose an unused copy of value at least $y$ for $D_y$. This is the nested-neighborhood case of Hall's theorem~\cite{Hall}.
+
+It remains to place all unassigned copies without repeating a letter inside a prefix. For letter $i\le k$ there are $a_i-1\le i$ prefix copies in total and $i$ eligible blocks. For $i>k$ there are $a_i\le A\le k$ copies and all $k$ blocks are eligible. Previously assigned copies of the same letter occupy distinct blocks. In either case its remaining copies fit in distinct eligible blocks still missing that letter. Different letters can be placed independently. Lemma~\ref{blocks} now gives the requested $k+1$ runs.
+\end{proof}
+This answers the fixed-content bounds question in \cite[Sec.~6, item~(6)]{BEHS} and gives every intermediate count. For example, the content $(1,2,3,4,1,1,1,1)$ has exactly the run counts $4,5,6$. At $i=3$ only four copies of higher ranks remain, so at most two active blocks can have a terminal above $3$. A five-run realization in packed notation is $012367\,|\,123\,|\,23\,|\,35\,|\,4$.
+
+\section{The run polynomial of a fixed content}
+Fix an admissible content $\alpha=(1,a_1,\ldots,a_h)$. Let $H_\alpha(t)$ count its rankings by the number of runs after the first. Thus $[t^{r-1}]H_\alpha(t)$ counts rankings with exactly $r$ runs.
+
+\begin{theorem}\label{exact}
+The fixed-content polynomial is
+\begin{equation}\label{productcontent}
+ H_\alpha(t)=[u_1^{a_1}\cdots u_h^{a_h}]
+ \prod_{i=1}^h\left(1+(1-t)u_i+
+                  t u_i\prod_{j=i}^h(1+u_j)\right).
+\end{equation}
+For an arithmetic recurrence set $R_{h+1}(b)=1$ for all integers $b\ge0$.
+For $i=h,\ldots,1$, put $a=a_i$, $R=R_{i+1}$, and set
+\begin{equation}\label{backward}
+ R_i(b)=\binom{b+1}{a}R(b)+t\left(
+        \binom{b+1}{a-1}R(b+1)-\binom{b}{a-1}R(b)\right).
+\end{equation}
+Then $H_\alpha(t)=R_1(0)$. All coefficients can be computed in $O(h^3)$ arithmetic operations and $O(h^2)$ storage for $h\ge1$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{blocks} a block ending in $i$ contributes $u_i$ if its prefix is empty and $tu_i(\prod_{j=i}^h(1+u_j)-1)$ otherwise. Adding the option to omit the block gives its factor in \eqref{productcontent}.
+
+For $R_i(b)$ take the coefficient of $u_i^{a_i}\cdots u_h^{a_h}$ in the product of the factors indexed by $i,\ldots,h$, multiplied by $\prod_{j=i}^h(1+u_j)^b$. Choosing $1+(1-t)u_i$ in factor $i$ leaves exponent $b$ on all later letters. Its coefficient of $u_i^{a_i}$ is $\binom{b}{a}+(1-t)\binom{b}{a-1}$. Choosing the last term in that factor contributes $t\binom{b+1}{a-1}$ and increases the later exponent to $b+1$. Pascal's identity now gives \eqref{backward}. Only $0\le b\le i-1$ is needed in row $i$. Each entry has degree at most $h-i+1$, and only two successive rows need be stored. The required binomial coefficients can also be tabulated in $O(h^2)$ operations and space. For a single run count $r$, truncation modulo $t^r$ reduces the time bound to $O(h^2\min(h,r))$.
+\end{proof}
+
+For the content $(1,2,3,4,1,1,1,1)$ considered above, \eqref{backward} gives
+$H_\alpha(t)=256t^3+113t^4+3t^5$. In particular there are $113$ rankings with exactly five runs.
+
+\begin{theorem}\label{zeros}
+For every admissible $\alpha$, all zeros of $H_\alpha(t)$ are real and nonpositive. Its coefficients are log-concave and unimodal.
+\end{theorem}
+\begin{proof}
+Use $\Delta f(b)=f(b+1)-f(b)$. The term multiplying $t$ in \eqref{backward} is $\Delta(\binom{b}{a-1}R(b))$. Each $R_i(b)$ is a polynomial in $b$ with coefficients in $\mathbb R[t]$. Introduce the Poisson transform
+\[
+ {\cal P}f(s)=e^{-s}\sum_{b\ge0}f(b)\frac{s^b}{b!}.
+\]
+It takes polynomials in $b$ to polynomials in $s$, since it sends $\binom{b}{j}$ to $s^j/j!$. With $D=\partial_s$, shifting the summation index gives
+\[
+ {\cal P}(\Delta f)=D{\cal P}f,\qquad
+ {\cal P}\!\left(\binom{b}{j}f(b)\right)
+      =\frac{s^j}{j!}(1+D)^j{\cal P}f.
+\]
+Let $F_i(s,t)=({\cal P}R_i)(s)$, where the transform acts on $b$, and let $N_i=\sum_{j=i}^h a_j$. Set $N_{h+1}=0$ and
+\[
+ G_i(x,z)=z^{N_i}F_i(x/z,-1/z^2).
+\]
+We prove by backwards induction that $G_i$ is a real polynomial nonvanishing whenever $\operatorname{Im}x,\operatorname{Im}z>0$. The initial polynomial $G_{h+1}$ is $1$. Write $\partial=\partial_x$ and $g=(1+z\partial)^{a-1}G_{i+1}$. Applying the two transform identities to \eqref{backward}, using $\binom{b+1}{a}=\binom{b}{a}+\binom{b}{a-1}$, gives
+\begin{equation}\label{diff}
+ a!\,G_i=x^a(1+z\partial)g+
+                 a(z-\partial)(x^{a-1}g).
+\end{equation}
+Here $D$ becomes $z\partial$ under the substitution and $N_i-N_{i+1}=a$. In particular the right side is polynomial, also when $a=1$.
+
+Fix $x,z$ in the open upper half-plane. For a polynomial $p(x,z)$ with the induction property, its logarithmic derivative $\partial p/p$ has nonpositive imaginary part. Indeed, with $z$ fixed, $p$ has no root in $x$ in the upper half-plane, and the logarithmic derivative is the sum of the reciprocals of $x$ minus its roots. As $-1/z$ has positive imaginary part, $(1+z\partial)p$ is nonzero there. Iteration proves this property for $g$.
+
+To treat the sum in \eqref{diff}, divide it by $x^{a-1}(xz-a)g$, which is nonzero there. The quotient equals
+\begin{equation}\label{halfplane}
+ \frac{\partial g}{g}+\frac{a-1}{x}
+      +\frac{1}{x-a/z}+\frac{1}{z-a/x}.
+\end{equation}
+Indeed the last two fractions sum to $(x+z)/(xz-a)$. Their denominators lie in the upper half-plane, so both reciprocals have strictly negative imaginary part. The first two terms have nonpositive imaginary part. The quotient is nonzero, completing the induction.
+
+Real specialization $x=0$ preserves stability or gives the zero polynomial, by Hurwitz's theorem (see \cite[Lemma~2.4]{Wagner}). Since $F_1(0,t)=R_1(0)=H_\alpha(t)$, this specialization is $z^{N_1}H_\alpha(-1/z^2)$ for $z\ne0$. It is nonzero as a polynomial because the content is admissible. It has real coefficients and no zero in the upper half-plane, so all its zeros are real. For any nonzero root $\rho$ of $H_\alpha$, both solutions of $z^2=-1/\rho$ must therefore be real, forcing $\rho<0$. The coefficients are nonnegative; Newton's inequalities give log-concavity, and the interval support in Theorem~\ref{bounds} gives unimodality.
+\end{proof}
+
+\section{Sums over contents}\label{aggregates}
+Let $B_{d,h}(t)=\sum_\alpha H_\alpha(t)$ over contents of total size $d+1$ with $h+1$ distinct ranks, and let $B_d(t)=\sum_h B_{d,h}(t)$. We regard an empty family separately from the question of real zeros. The variable $d$ counts letters after the initial minimum. The results below establish real-rootedness in two limiting regimes and give exact finite checks. The unrestricted assertions for these two families remain conjectural here.
+
+\paragraph{Support.}
+For $0\le k\le h$, the coefficient $[t^k]B_{d,h}$ is positive precisely when
+\[
+ \max(h,2k)\le d\le h+kh-\binom{k}{2}.
+\]
+Indeed, the suffix must cover $h$ letters and have $k$ active blocks. At most $h$ letters are used as terminals, and the largest possible total prefix capacity of $k$ active blocks is $h+(h-1)+\cdots+(h-k+1)$. To attain $d\ge h+k$ in the displayed range, use all $h$ terminals, activate the first $k$ and fill their prefixes from one letter per block up to capacity. For $d<h+k$ use the first $b=d-k$ terminals. Then $k\le b<h$. Put the $h-b\le k$ higher letters in distinct prefixes among the first $k$, and fill each remaining one of those prefixes with its terminal letter. Each constructed prefix then has one letter. The formulas include $k=0$, which forces $d=h$. The attainable $k$ form an interval since the upper bound on $d$ increases with $k$. For $B_d$ the support is $0,\ldots,\lfloor d/2\rfloor$, already attained at $h=d$.
+
+\paragraph{Failure of common interlacing.}
+A common interlacer would force every nonnegative linear combination of the summands to be real-rooted. There are obstructions at both stages. At $d=6$, $h=3$, \eqref{backward} gives
+\[
+ H_{(1,2,2,2)}=t+6t^2+t^3,\qquad H_{(1,1,1,4)}=t^3.
+\]
+Adding nine copies of the second polynomial to the first leaves a quadratic factor of discriminant $-4$. This is the first possible length for failure of compatibility within a single support size. For $d\le5$ a repeated rank forces a factor $t$ and the remaining degree is at most one; the all-distinct content is unique.
+
+Across support sizes, $B_{5,5}=1+26t+25t^2$ and $B_{5,2}=t^2$ by \eqref{finite}. The sum $B_{5,5}+145B_{5,2}$ has discriminant $-4$. Here $d=5$ is minimal. For $d\le3$ the degrees are at most one. The nonzero polynomials at $d=4$ are $t+2t^2$, $12t+5t^2$, and $1+11t+3t^2$; all three are negative at $-1/4$ and have nonnegative constant term and positive leading coefficient. These examples concern freely weighted sums. The two enumerative sums use the prescribed unit weights.
+
+\begin{theorem}\label{dense}
+Write $D_h=h(h+3)/2$ for the maximum possible suffix length on $h$ ranks. For every fixed integer $\ell\ge0$, all nonzero roots of $B_{D_h-\ell,h}$ are simple and negative for all sufficiently large $h$.
+\end{theorem}
+\begin{proof}
+For $h>\ell$ we have $D_h-\ell>D_{h-1}$, so a word at this length on the allowed alphabet uses every letter. Number the candidate blocks by their prefix capacities $1,\ldots,h$ and put $T=h(h+1)/2$. In the longest word every block is present and every prefix slot occupied. A block of capacity $i$ which ceases to be active costs $i$ deletions if left as a singleton, or $i+1$ if omitted. Let $c_j=[t^{h-j}]B_{D_h-\ell,h}$ and $p_j=j(j+1)/2$. For $p_j\le\ell$,
+\[
+ c_j \sim \frac{T^{\ell-p_j}}{(\ell-p_j)!}\qquad(h\longrightarrow\infty);
+\]
+for $p_j>\ell$ the coefficient vanishes.
+
+Indeed the unique cheapest choice of $j$ inactive blocks leaves capacities $1,\ldots,j$ as singletons. With $m=\ell-p_j$ deletions left one may choose any $m$ of the remaining $T-p_j$ prefix slots, except choices that empty a further prefix. Only capacities at most $m$ can be emptied. For $m\ge1$ these exceptions have count $O_\ell(T^{m-1})$. Every other choice of $j$ inactive blocks and their singleton or absent status costs at least one further deletion; there are only $O_\ell(1)$ such choices, since each inactive capacity is at most $\ell$. For $m=0$ only the cheapest choice occurs.
+
+For each interior index in the resulting positive coefficient sequence, $c_j^2/(c_{j-1}c_{j+1})$ grows as a positive constant times $T$, since $p_{j-1}+p_{j+1}-2p_j=1$. The sequence has bounded length for fixed $\ell$. Hence all its interior ratios exceed $4$ for sufficiently large $h$. After removal of the zero roots, Kurtz's sufficient condition~\cite{Kurtz} gives the result. Degrees zero and one are immediate.
+\end{proof}
+
+\begin{theorem}\label{lowruns}
+Write $b_{d,k}=[t^k]B_d(t)$. For each fixed $k\ge0$ there is a constant $C_k>0$ such that
+\[
+ b_{d,k}\sim C_k\left(2^{1/(k+1)}-1\right)^{-d}.
+\]
+For each fixed $K$, the truncation $\sum_{k=0}^K b_{d,k}t^k$ has only simple negative roots for all sufficiently large $d$.
+\end{theorem}
+\begin{proof}
+Put $q=1+x$. From \eqref{support} at $u=1$, selecting the $k$ active factors yields
+\[
+ \sum_{d\ge0} b_{d,k}x^d
+ =\frac{x^k}{2}\sum_{m\ge k}2^{-m}q^{m-k}
+       \sum_{1\le i_1<\cdots<i_k\le m}
+         \prod_{\nu=1}^k(q^{i_\nu}-1).
+\]
+Expand the last product by subsets of $[k]$. When all $k$ powers of $q$ are selected, summing geometrically over the gaps before, between and after the selected indices gives
+\[
+ \frac{x^k q^{k(k+1)/2}}{2^{k+1}}
+       \prod_{j=1}^{k+1}(1-q^j/2)^{-1}.
+\]
+Indeed each extra unit of a gap adds one to $m$ and shifts every later selected index by one. For each proper subset the same gap sums give only factors with $j\le k$. Consequently $x=2^{1/(k+1)}-1$ is a simple pole with strictly positive coefficient of $(1-x/(2^{1/(k+1)}-1))^{-1}$. Every other pole has strictly larger modulus: the poles satisfy $(1+x)^j=2$ for $1\le j\le k+1$. Partial fractions give the claimed asymptotic, including $k=0$.
+
+The growth rates $\lambda_k=(2^{1/(k+1)}-1)^{-1}$ are strictly log-concave. In fact, with $c=\log 2$ and $v=c/s$, the derivative of $-\log(e^{c/s}-1)$ is $v^2/[c(1-e^{-v})]$. This increases with $v>0$ since $2(e^v-1)>v$, and hence decreases with $s$. For each fixed $k\ge1$, $b_{d,k}^2/(b_{d,k-1}b_{d,k+1})$ thus grows exponentially with $d$. Applying Kurtz's criterion on the fixed range $0,\ldots,K$ proves the second assertion.
+\end{proof}
+
+\paragraph{Finite certificates.}
+Formula~\eqref{finite} gives integer coefficients directly. For every nonempty $(d,h)$ with $d\le100$ or $h\le40$, all nonzero roots of $B_{d,h}$ are simple and negative. This covers 13,351 polynomials, including every feasible length through $D_h$ in the latter range. The same conclusion holds for each of the 101 polynomials $B_d$ with $0\le d\le100$. The accompanying script removes the power of $t$ at zero and certifies a degree-$m$ remainder by $m$ sign changes on the negative real axis, using rational evaluation points and integer arithmetic. It also independently checks the coefficients for $d\le12$ by prepending one letter to a packed suffix. These finite results yield log-concavity and unimodality throughout the tested ranges. Neither limiting theorem establishes those properties for the full unrestricted families at every length.
+
+\section{The length-only recurrence and the location of the peaks}\label{lengthonly}
+Here every packed ranking with the given length has weight one. We retain the suffix-length convention $B_d(t)=\sum_k b_{d,k}t^k$.
+
+\begin{theorem}\label{rowrec}
+Set $S_0(v)=1$, and write $\Delta_v f(v)=f(v+1)-f(v)$. The length rows are $B_d(t)=S_d(0)$, where
+\begin{equation}\label{lenrec}
+ S_d(v)=\sum_{a=1}^d\left\{\binom{v+1}{a}S_{d-a}(v)
+       +t\Delta_v\!\left(\binom{v}{a-1}S_{d-a}(v)\right)\right\}.
+\end{equation}
+There is also a scalar recurrence in the preceding $B_j$ alone. Put $q=1+x$, $L_i=2-q^i(q-tx)$, $D_{-1}=1$, $N_{-1}=0$, and form
+\[
+ D_i=L_iD_{i-1},\qquad N_i=L_iN_{i-1}+(tx)^i q^{i(i+1)/2}.
+\]
+Then $B_0=1$ and, for $d\ge1$,
+\begin{equation}\label{scalarrow}
+ B_d=[x^d]N_d-\sum_{a=1}^d ([x^a]D_d)\,B_{d-a}.
+\end{equation}
+In computing row $d$, all products may be truncated modulo $x^{d+1}$.
+\end{theorem}
+\begin{proof}
+Sum \eqref{backward} over all compositions of the suffix length, grouping by the first part $a$. At $v=0$ impossible contents contribute zero by \eqref{productcontent}. Removing the first part leaves every composition of $d-a$ once, including the empty composition for $a=d$. This gives \eqref{lenrec}. In the basis $\binom{v}{j}$ the recurrence has nonnegative coefficients in $t$: the difference lowers $j$ by one for $j>0$ and kills the constant, and products of binomial basis elements count two subsets by the size of their union.
+
+To eliminate $v$, write $S(x,v)=\sum_{d\ge0}S_d(v)x^d$. Summation of \eqref{lenrec} gives
+\[
+ (2-q^v(q-tx))S(x,v)=1+txq^{v+1}S(x,v+1).
+\]
+Starting at $v=0$, iterate through $v=d$. The term still involving $S(x,d+1)$ is divisible by $x^{d+1}$, and the remaining terms give $D_d S(x,0)\equiv N_d\pmod{x^{d+1}}$. Since $D_d(0,t)=1$, coefficient comparison proves \eqref{scalarrow}.
+\end{proof}
+
+For coefficient inequalities it is convenient to use the equivalent weighted set partitions of $[d]$. Given the family $\mathcal C$ of its nonsingleton blocks, insert all unused labels as singletons. Order the blocks by minima and read each block in increasing order with the minimum moved to the end. Write $\pi_{\mathcal C}$ for the resulting permutation and $w(\mathcal C)=2^{\des(\pi_{\mathcal C}^{-1})}$. The standardization formula in Section~3 gives $b_{d,k}=\sum_{|\mathcal C|=k}w(\mathcal C)$: each inverse descent can independently be merged or retained.
+
+\begin{proposition}\label{splitmass}
+For all $d,i,j\ge0$,
+\[
+ \binom{i+j}{i} b_{d,i+j}\le b_{d,i}b_{d,j}.
+\]
+In particular $b_{d,1}^2\ge 2b_{d,0}b_{d,2}$ at every length.
+\end{proposition}
+\begin{proof}
+An inverse descent at the consecutive values $u,u+1$ requires that $u+1$ be a nonminimum in a block $C$. It persists if any blocks other than $C$ are dissolved into singletons. Indeed, if $u$ belongs to a dissolved block, its new block minimum is $u\ge\min C$ and is distinct from $\min C$; it still lies to the right of $u+1$. If $u$ belongs to a retained block, the relative order is untouched. Thus dividing the active blocks into two families $\mathcal A,\mathcal B$ gives $w(\mathcal C)\le w(\mathcal A)w(\mathcal B)$, charging each inverse descent to the family containing $u+1$. Each choice of $i$ blocks out of $i+j$ gives a distinct ordered pair, from which the original family is recovered by union. Summation gives the inequality, including the cases of zero coefficients.
+\end{proof}
+
+\begin{theorem}\label{uniformprefix}
+Let $\lambda_k=(2^{1/(k+1)}-1)^{-1}$ and $\delta_k=\lambda_k^2/(\lambda_{k-1}\lambda_{k+1})$ for $k\ge1$. At every interior support index,
+\begin{equation}\label{turancert}
+ \frac{b_{d,k}^2}{b_{d,k-1}b_{d,k+1}}
+     \ \ge\ \frac{\delta_k^d}{4\lambda_k^{4k}}.
+\end{equation}
+For an absolute constant $C$, the first $K+1$ terms $\sum_{k=0}^K b_{d,k}t^k$ have only simple negative roots whenever $K\ge1$ and $d\ge C K^3\log(K+1)$. In addition, the log-concavity inequalities at $k=1,2$ hold for every $d$.
+\end{theorem}
+\begin{proof}
+Number the $k$ nonsingleton blocks in order of their minima. At each value $1,\ldots,d$ record its block number, using the largest symbol $k+1$ for every singleton. This encoding is injective. An inverse descent of $\pi_{\mathcal C}$ between different symbols of the code implies a strict descent of the code: singleton-to-singleton pairs never contribute, and a nonsingleton-to-singleton pair is always increasing in position. Within a nonsingleton block an inverse descent can only arise when its first two labels are consecutive. This adds at most $k$ inverse descents.
+
+Let $W_m(l)$ be the sum of $2^{\des(w)}$ over length-$l$ words on $[m]$. For $m=k+1$, the matrix $M_{ij}=2^{\boldsymbol{1}_{i>j}}$ has positive right eigenvector $v_i=2^{(i-1)/m}$ with eigenvalue $\lambda_k=\sum_i v_i$. Since $1\le v_i<2$, comparison in $W_m(l)=\mathbf1^{\mathrm T}M^{l-1}\mathbf1$ gives $\lambda_k^l/2\le W_m(l)\le\lambda_k^l$; these bounds also hold for $l=0$. The code therefore gives $b_{d,k}\le2^k\lambda_k^d$. For $d\ge2k$, start the code with $11\,22\,\cdots\,kk$ and append any word over $[k+1]$. Every block is already active, the prefix contributes $k$ inverse descents, and every strict descent internal to the appended word contributes a further inverse descent. Hence
+\[
+ 2^{k-1}\lambda_k^{d-2k}\ \le\ b_{d,k}\ \le\ 2^k\lambda_k^d .
+\]
+Using these bounds at three successive indices yields \eqref{turancert}. From the function $-\log(e^{(\log2)/s}-1)$ in the proof of Theorem~\ref{lowruns}, its negative second derivative is asymptotic to $s^{-2}$. Thus $\log\delta_k\sim k^{-2}$ and $\log\lambda_k=O(\log(k+1))$. Increasing $C$ if needed makes every interior ratio of the stated truncation exceed $4$. Kurtz's criterion applies.
+
+Proposition~\ref{splitmass} treats $k=1$. For $k=2$ we have $\lambda_2<4$ and $\delta_2>23/20$, for instance by bounding $\lambda_1<2.415$, $\lambda_2>3.847$, and $\lambda_3<5.286$ by integer powers. Since $(23/20)^{100}>4\cdot4^8$, \eqref{turancert} gives strict log-concavity for $d\ge100$. For $d<100$ the exact certificates in Section~\ref{aggregates} already give the inequality by Newton's inequalities. At indices outside the positive support it is automatic.
+\end{proof}
+
+\begin{theorem}\label{peakwindow}
+For all sufficiently large $d$, $b_{d,k+1}>b_{d,k}$ for $0\le k\le d/(20\log d)$, and $b_{d,k-1}>b_{d,k}$ for $8d/\log d\le k\le\lfloor d/2\rfloor$. In particular every local maximum on the support has index of order $d/\log d$.
+\end{theorem}
+\begin{proof}
+Merging blocks $A,B$ with $\min A<\min B$ changes no relative order after the labels of $B$ are deleted. At most $2|B|$ consecutive-value comparisons touch $B$, so the weight changes by a factor between $4^{-|B|}$ and $4^{|B|}$. The same estimate holds in reverse when splitting off $B$.
+
+For the decreasing region put $m=\lceil 2d/k\rceil$. At least $k/2$ active blocks have size at most $m$. For $k\ge4$ there are at least $k^2/16$ choices of a pair of them to merge. The resulting weight is at least $4^{-m}$ times the original. In reverse there are at most $k$ choices of a merged block and at most $2^{2m}$ ways to split it. Double counting with the weight of the resulting partition gives
+\[
+ b_{d,k}/b_{d,k-1}\le 16\cdot16^m/k .
+\]
+For $k\ge8d/\log d$ the right side tends uniformly to zero since $2\log16<8$.
+
+For the increasing region consider $1\le k\le d/(20\log d)$. If there are at least $d/2$ singletons, merging any two creates an active block and costs a factor at most four in weight. The sum of resulting weights, relative to the given weight, is at least $\binom{\lfloor d/2\rfloor}{2}/4$. Otherwise some active block has size $L\ge d/(2k)\ge10\log d$. Choose one such block deterministically and split off any $j$ of its nonminimal labels, for $2\le j\le L-2$. The corresponding relative weight sum is at least
+\[
+ \sum_{j=2}^{L-2}\binom{L-1}{j}4^{-j}
+ =(5/4)^{L-1}-1-(L-1)/4-4^{-(L-1)} .
+\]
+Since $10\log(5/4)>2$, this is at least a constant times $d^2$ for all sufficiently large $d$. Thus in both cases the outgoing weight sum is at least a constant times $d^2$ times the starting weight. Each result has at most $k+1$ possible doubletons to dissolve and $\binom{k+1}{2}$ possible pairs to merge in reverse. Consequently $b_{d,k+1}/b_{d,k}$ is bounded below by a positive constant times $d^2/(k+1)^2$, uniformly in the stated range. This tends to infinity there. The case $k=0$ follows by creating a doubleton in the all-singleton partition.
+\end{proof}
+\subsection*{Coefficient comparisons inside the peak window}
+
+\begin{lemma}\label{firstepochs}
+For $1\le k\le d/2$ one has
+\[
+ \frac{k!}{2\lambda_k^k}
+ \ \le\ \frac{b_{d,k}}{\lambda_k^{d-k}}
+ \ \le\ 4^k\,\frac{(k+1)^k}{k!}.
+\]
+In particular, $\log b_{d,k}=(d-k)\log\lambda_k+O(k)$ with an absolute implied constant.
+\end{lemma}
+\begin{proof}
+Use the code in the proof of Theorem~\ref{uniformprefix}. For a lower bound, start with $1,\ldots,k$, follow this by an arbitrary word of length $d-2k$ on $[k+1]$, and finish with any permutation of $[k]$. Every active symbol occurs at least twice, and the initial order fixes the names of the blocks. Each strict descent internal to the middle word gives an inverse descent. Indeed its right symbol belongs to an already opened active block. The $k!$ choices of the final permutation and the lower bound on $W_{k+1}(d-2k)$ give the result.
+
+For the upper bound, mark the first occurrence of each active symbol. The $k$ marks occur in prescribed order. Between the $j$th and $(j+1)$st marks, the available symbols are the first $j$ and the singleton symbol. Include the initial and final intervals, and denote their lengths by $l_0,\ldots,l_k$. Every comparison within an interval is an inverse descent exactly when the code steps down. In particular, two equal active symbols here are both past their block minimum. At most $2k$ comparisons touch marks. Discarding the requirement that each marked symbol occur again now gives
+\[
+ b_{d,k}\le 4^k
+ \sum_{l_0+\cdots+l_k=d-k}\prod_{j=0}^k \lambda_j^{l_j}
+ \le 4^k\lambda_k^{d-k}
+       \prod_{j=0}^{k-1}(1-\lambda_j/\lambda_k)^{-1}.
+\]
+Here we used $W_{j+1}(l_j)\le\lambda_j^{l_j}$ also in empty intervals. The function $(e^u-1)/u$ increases for $u>0$, so $\lambda_j/(j+1)$ increases with $j$. Replacing each $\lambda_j/\lambda_k$ by $(j+1)/(k+1)$ yields the upper bound. Finally $k!\ge(k/e)^k$ and $\lambda_k\le(k+1)/\log 2$ bound the logarithms of both prefactors in absolute value by $O(k)$.
+\end{proof}
+
+\begin{theorem}\label{spacedpeaks}
+Put $D=d/\log d$. Every global mode $k_*$ satisfies
+\[
+ k_* = D+O(D/\sqrt{\log d}).
+\]
+There is an absolute constant $A$ such that, for all sufficiently large $d$ and every integer $h\ge A D/\sqrt{\log d}$, the coefficients on each residue class modulo $h$, restricted to the support, form a unimodal sequence. More generally, for absolute constants $a,C>0$ and every triple $0\le k-h<k<k+h\le d/2$,
+\begin{equation}\label{spacedturan}
+ \log\frac{b_{d,k}^2}{b_{d,k-h}b_{d,k+h}}
+ \ \ge\ a\frac{dh^2}{(k+1)^2}-Ck .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $c=\log 2$, $\ell(x)=-\log(e^{c/(x+1)}-1)$ and $g(x)=(d-x)\ell(x)$. Then $\ell'>0$ and $-\ell''(x)\ge c_1/(x+1)^2$ for some absolute $c_1>0$. Indeed, the derivative computation in Theorem~\ref{lowruns} gives $\ell''<0$ on $[0,\infty)$ and $(x+1)^2(-\ell''(x))\to1$. Thus, for $0\le x\le d/2$,
+\[
+ -g''(x)=2\ell'(x)-(d-x)\ell''(x)
+ \ge c_1d/(2(x+1)^2).
+\]
+Throughout $[k-h,k+h]$ we have $x+1\le2(k+1)$. Integrating this curvature bound against the triangular kernel $h-|x-k|$ gives a lower bound of $c_1dh^2/(8(k+1)^2)$ for $2g(k)-g(k-h)-g(k+h)$. Lemma~\ref{firstepochs} allows an error of at most $Ck$ when replacing this difference by that of the log coefficients. At $k-h=0$ the error at the left endpoint is zero. This proves \eqref{spacedturan}.
+
+For $k\le8D$ and $h\ge AD/\sqrt{\log d}$ the right side of \eqref{spacedturan} is positive for sufficiently large $A$. If $k>8D$, Theorem~\ref{peakwindow} makes the step from $k$ to $k+h$ strictly decreasing. Hence every weak decrease along a residue class is followed, if there is another step, by a strict decrease. This gives the stated unimodality.
+
+For the mode, write $I=[D/40,9D]$ and $f(x)=(d-x)\log(x/c)$. Since $\ell(k)=\log(k/c)+O(1/k)$, Lemma~\ref{firstepochs} gives on $I$
+\[
+ |\log b_{d,k}-f(k)|\le C_0D
+\]
+for an absolute $C_0$ and large $d$, since $k+d/k=O(D)$ there. Also $-f''(x)=d/x^2+1/x\ge d/(81D^2)$ on $I$. The unique positive maximizer $x_d$ of $f$ solves $x_d(1+\log(x_d/c))=d$. Substitution at $D$ and the mean value theorem on $[D/2,2D]$ give $x_d=D+O(D\log\log d/\log d)$. Theorem~\ref{peakwindow} places $k_*$ in $I$. Comparing its coefficient with that at the nearest integer to $x_d$ gives $f(x_d)-f(k_*)\le 2C_0D+O(1)$, since $|f''|=O(d/D^2)$ near $x_d$. The lower bound on $-f''$ gives $|k_*-x_d|=O(D/\sqrt{\log d})$ as claimed.
+\end{proof}
+
+\noindent Taking $h=1$ in \eqref{spacedturan} also removes the factor $\log(K+1)$ from the sufficient length in Theorem~\ref{uniformprefix}. Indeed $d\ge C'K^3$ makes the right side exceed $\log 4$ for $1\le k<K$ when $C'$ is large enough, so Kurtz's criterion applies to the truncation.
+
+\paragraph{The unit step in the peak window.}
+There is an exact test for the comparison lost on passing to a coarser spacing. Given a family $\mathcal C$ of active blocks, let $S,T$ range over subsets of its unused labels having size at least two. Put
+\[
+ r_S=\frac{w(\mathcal C\cup\{S\})}{w(\mathcal C)},\qquad
+ G=\sum_S r_S,\qquad
+ H=\sum_{S\cap T=\varnothing}
+       \frac{w(\mathcal C\cup\{S,T\})}{w(\mathcal C)},\qquad L=G^2-H,
+\]
+where the pairs in $H$ are ordered. In fact $L\ge0$ pointwise. To see this, first dissolve all blocks except the one containing the upper label $u+1$ of a possible inverse descent. Restoring the other blocks can remove this descent only through the block containing $u$. With distinct active blocks $U,V$ containing $u,u+1$, respectively, the loss occurs exactly when $u+1$ is nonminimal in $V$ and $\min U<\min V$. Consequently $\log_2 w$ is a sum of one-block contributions minus a sum of nonnegative two-block losses. For disjoint $S,T$ their joint weight ratio is therefore at most $r_Sr_T$. The omitted overlapping pairs also contribute nonnegatively to $L$.
+
+Let $\mathbb E_k$ denote expectation on $k$ active blocks with probabilities $w(\mathcal C)/b_{d,k}$. Deleting one distinguished block or an ordered pair of distinct blocks gives
+\[
+ \mathbb E_k G=(k+1)\frac{b_{d,k+1}}{b_{d,k}},\qquad
+ \mathbb E_k H=(k+1)(k+2)\frac{b_{d,k+2}}{b_{d,k}}.
+\]
+For $k+2$ in the support, log-concavity at $k+1$ is thus equivalent to
+\begin{equation}\label{fluctuations}
+ \operatorname{Var}_k(G)\le \mathbb E_k L+
+                  \frac{(\mathbb E_kG)^2}{k+1}.
+\end{equation}
+After a decrease, the next coefficient ratio is at most one exactly when $\mathbb E_k H\le(k+2)\mathbb E_k G$. This comparison requires averaging. For example, take the $k$ consecutive doubletons on $[2k]$, leaving $p=d-2k$ consecutive singletons. Every new block lies strictly to the right of the doubletons, so its weight factors off. Here $G=b_{p,1}$ and $H=2b_{p,2}$. By Theorem~\ref{lowruns}, $H/G$ grows as a positive constant times $(\lambda_2/\lambda_1)^p$, exceeding $k+2$ even for $k$ of order $d/\log d$ as $d$ grows. A pointwise comparison on these families cannot give the required expectation inequality. Whether the ratios at spacing one can rise above one after a decrease, and whether \eqref{fluctuations} holds at every index, remain open in this analysis.
+
+\subsection*{Averaging over the remaining singletons}
+
+Let $P$ be the number of singleton blocks under $\mathbb P_{d,k}(\mathcal C)=w(\mathcal C)/b_{d,k}$. Write $\mathbb E_{d,k}$ for expectation. Conditional on $P=s$, put $g_s=\mathbb E_{d,k}(G\mid P=s)$ and $h_s=\mathbb E_{d,k}(H\mid P=s)$. Layers of zero mass are omitted. The two sides of \eqref{fluctuations} involve the same second moment of $G$. On cancellation the sign test for log-concavity at $k+1$ becomes
+\[
+ \sum_s\mathbb P_{d,k}(P=s)h_s
+ \ \le\ \frac{k+2}{k+1}
+ \left(\sum_s\mathbb P_{d,k}(P=s)g_s\right)^2 .
+\]
+
+\begin{proposition}\label{singletonlayers}
+Uniformly when $k/(d/\log d)$ belongs to a fixed compact subinterval of $(0,\infty)$, and for every $M>0$, there is a constant $J$ such that
+\[
+ \mathbb E_{d,k}\big[(1+G^2+H)\,\mathbf1_{\{P>J\log d\}}\big]=O(d^{-M}).
+\]
+Within each positive-mass layer with $s\ge2$ one has
+\[
+ (7/6)^{s-2}-1-(s-2)/6
+ \ \le\ h_s/g_s\ \le\ 3^{s-2}.
+\]
+In particular the comparison $h_s\le(k+2)g_s$ holds when $3^{s-2}\le k+2$, and fails when $s\ge (1+\epsilon)\log k/\log(7/6)$ for fixed $\epsilon>0$ and large $k$. There are absolute constants $C,c>0$ such that, pointwise on layer $s$, $H\le Ce^{-cs}G^2$. Thus the portion of $G^2$ surviving the subtraction of $L$ is exponentially small in $s$.
+\end{proposition}
+\begin{proof}
+Delete $j$ distinguished singletons and compress the labels. The inverse permutation, read in label order, loses the corresponding entries and retains all other comparisons in their original relative order. Inserting one entry into a word of distinct numbers increases its descent count by zero or one. Thus
+\[
+ \mathbb E_{d,k}\binom Pj\le 2^j\binom dj\,b_{d-j,k}/b_{d,k}
+ \le \binom dj(2/(k+1))^j .
+\]
+For the last bound, append $j$ new largest labels successively, choosing an existing active block or a new singleton each time. All $(k+1)^j$ extensions of a smaller partition are distinct and have at least its weight. If $d-j<2k$ the numerator is zero. Hence $\mathbb E_{d,k}v^P\le(1+2(v-1)/(k+1))^d$ for $v\ge1$.
+
+Adding a new block $T$ changes the weight by a factor in $[2^{-|T|},2^{|T|}]$. A gained inverse descent is charged to its upper label in $T$, and a lost one to its lower label in $T$ if its upper label is outside $T$ (the upper labels in $T$ were singletons). Thus $G\le3^P$. Since $H\le G^2$, the tail in the statement is at most $3\cdot2^{-J\log d}(1+34/(k+1))^d$.
+
+For the layer bounds, fix the partition and choose its first added block $S$ with probability $r_S/G$. Then $H/G$ is the mean of $G(\mathcal C\cup\{S\})$. At most $s-2$ singletons remain, giving the upper bound. Condition on the two smallest labels of $S$. Among the other $s-2$ singleton labels, those below the second are forced to stay out. Each later label has conditional odds at most $2$ of belonging to $S$, even with the other memberships specified. Indeed moving this label from a singleton to $S$ preserves the block minimum and affects only the two adjacent comparisons in label order. The comparison ending at the moved label can gain one descent, and the comparison starting there cannot gain one. Consequently any given $j$ of the $s-2$ labels all remain available with probability at least $3^{-j}$, by successive conditioning. They can then form a second block of relative weight at least $2^{-j}$ for $j\ge2$. Summation gives the lower bound on $H/G$, which persists on averaging with weights proportional to $wG$ in the layer. For $s=0,1$ both conditional means vanish.
+
+To prove the last assertion, draw two candidate blocks independently with probabilities $r_S/G$. Their probability of being disjoint bounds $H/G^2$ from above by the two-block loss inequality preceding \eqref{fluctuations}. Let $l=\lfloor s/4\rfloor$. The chance that the second smallest selected label of one draw lies in the last $l$ singleton positions is at most
+\[
+ \frac{4s^2\,3^l}{(3/2)^s-1-s/2}.
+\]
+Indeed there are at most $s^2$ choices of the two smallest labels, the rest are among the last $l$, and $2^{-|S|}\le r_S\le2^{|S|}$. This bound decays exponentially since $3^{1/4}<3/2$. Otherwise, with both pairs of smallest labels fixed before the last $l$ positions, reveal the two draws on these last positions successively. The conditional inclusion odds for either draw are also at least $1/2$: moving a label into the block can lose only the comparison starting there. The conditional inclusion probability is therefore at least $1/3$ under any partial revelation consistent with the fixed minima. Independence of the draws given their individual histories bounds the probability of avoiding a common label throughout by $(8/9)^l$. The union bound proves the assertion, with small $s$ absorbed into $C$.
+\end{proof}
+
+The next estimate uses the first conditional moments across layers. Write $D=d/\log d$ as above. It controls the ordinary adjacent ratio even when $k$ is of order $D$.
+
+\begin{theorem}\label{adjacentwindow}
+For each $0<\alpha<\beta<\infty$, uniformly on $\alpha D\le k\le\beta D$,
+\begin{equation}\label{adjacentasym}
+ \log\frac{b_{d,k+1}}{b_{d,k}}=\frac{d}{k}-\log(k+1)
+       +O_{\alpha,\beta}(\sqrt{\log d}).
+\end{equation}
+There is an absolute constant $C$ such that, for sufficiently large $d$, the row is strictly increasing at every step $k\to k+1$ with $k<D-CD/\sqrt{\log d}$ and strictly decreasing at every such step on the support with $k>D+CD/\sqrt{\log d}$. Thus every local maximum, and every change from decrease to increase, lies within $O(D/\sqrt{\log d})$ of $D$.
+\end{theorem}
+\begin{proof}
+Write $I$ for the inverse descent count, $\gamma=1/\log2$, $p=2-\gamma$, and $\eta=(\log d)^{-1/2}$. We first establish two estimates for $m=d+O(\log d)$, uniformly on the stated range of $k$. With $b_{m,k}(q)=\sum_{\mathcal C}q^{I(\mathcal C)}$ summed over the $k$-block families, Lemma~\ref{firstepochs} gives
+\[
+ \log b_{m,k}(q)=(m-k)\log\lambda_k(q)+O(k),\qquad
+ \lambda_k(q)=\frac{q-1}{q^{1/(k+1)}-1},
+\]
+uniformly for $3/2\le q\le5/2$. Indeed the word matrix now has entries $q^{\mathbf1_{i>j}}$ and right eigenvector $q^{(i-1)/(k+1)}$. Each interval still costs at most $\lambda_j(q)^{l_j}$ and at least $\lambda_j(q)^{l_j}/q$. Each comparison touching a mark contributes at most $q$. The same geometric product and terminal permutation bounds apply uniformly on this compact interval.
+
+In particular $\log\lambda_k(2e^t)=\log(k+1)+\log((2e^t-1)/\log(2e^t))+O(1/k)$ near $t=0$. The derivative of the second term at zero is $p$. Taking the ratio of the last partition sums at $2e^t$ and $2$ gives
+\[
+ \log\mathbb E_{m,k}\exp(t(I-pm))
+ \le C_1(mt^2+k+m/k)
+\]
+for small $|t|$. Taking $t=\pm\eta$ and using the exponential Markov bound gives
+\begin{equation}\label{idesconcentrate}
+ \mathbb P_{m,k}(|I/m-p|>C_2\eta)\le 2e^{-c_2 d/\log d}
+\end{equation}
+with suitable constants. All constants in this proof may depend on $\alpha,\beta$.
+
+We also need length comparisons at fixed $k$. Appending $a$ largest labels as in Proposition~\ref{singletonlayers} preserves the contributions from all strict descents within their code (every active symbol has already been opened). The word bound for $W_{k+1}(a)$ gives
+\begin{equation}\label{appendbounds}
+ b_{d-a,k}/b_{d,k}\le 2\lambda_k^{-a}.
+\end{equation}
+For the opposite direction count insertions of one singleton or of a nonminimum into an existing block. At least $m+1-2k$ labels are removable from every result of size $m+1$: singletons and nonminima of blocks of size at least three are removable. For a fixed source of size $m$ and an active block $U$, take a comparison value immediately below its terminal in permutation position order. In the inverse word of length $m$, insertion of this value has total relative weight $2m+1-I$ summed over all $m+1$ gaps. In fact the number of gaps increasing the descent count is $m-I$: each old entry contributes exactly one descent across the two possible comparisons with the inserted value, and the $I$ old descents are subtracted. The formula includes the two end gaps. In a valid insertion into $U$, the new entry has precisely these comparisons with entries outside $U$. At most $2|U|$ gaps touch entries in $U$, and at each such gap the relative weight differs by at most one. Summing over the $k$ choices of $U$ and allowing the singleton insertions gives
+\[
+ (m+1-2k)b_{m+1,k}\le
+ \big[k(2m+1-\mathbb E_{m,k}I)+4m+2\big]b_{m,k}.
+\]
+By \eqref{idesconcentrate}, $b_{m+1,k}/b_{m,k}\le k(\gamma+O(\eta))$. Iterating gives $b_{d-a,k}/b_{d,k}\ge[k(\gamma+C_3\eta)]^{-a}$ for $a=O(\log d)$.
+
+To evaluate the first moment of $G$, distinguish the $a\ge2$ singletons used by the new block and delete them. The compressed partition has size $m=d-a$, $k$ active blocks and, in layer $P=s$, exactly $s-a$ singletons. Conversely, insert the $a$ labels as one marked block into such a partition. Both constructions count each final partition with its marked block once, with weight $w(\mathcal C)r_S$ for the family $\mathcal C$ before the block was added. Summing over $s$ and $a$ counts $(k+1)b_{d,k+1}$. For a fixed compressed partition let $K_a$ be the sum of the relative weights of these insertions. Thus
+\begin{equation}\label{insertmoment}
+ (k+1)b_{d,k+1}/b_{d,k}
+ =\sum_{a=2}^{d-2k}\frac{b_{d-a,k}}{b_{d,k}}\mathbb E_{d-a,k}K_a .
+\end{equation}
+
+Insert the smallest marked label first, as a singleton, into one of $m+1$ gaps. This has relative weight one or two and leaves $I'=I$ or $I+1$ inverse descents. The remaining $u=a-1$ marked labels are increasing in permutation position order and form a contiguous interval immediately below that singleton in position order. They may be distributed among the gaps after its occurrence in label order. A nonempty string in a gap has the same relative weight as one insertion there, since it has no internal descent. If $B$ gaps are allowed and $E$ of them increase the descent count, their total contribution is
+\[
+ [z^u]\,(1+z)^E(1-z)^{-B}.
+\]
+Among all $m+2$ gaps precisely $m+1-I'$ increase the count, by the preceding gap identity. Hence $B+E\le2m+3-I$. If the first insertion is in one of the first $\lfloor m/\log d\rfloor$ gaps then $B+E\ge2m-I-O(m/\log d+1)$, since discarding one gap costs at most two. For $B+E=N$ the displayed coefficient lies between $N^u/u!$ and $\binom{N+u-1}{u}$. The lower bound follows by taking the formal logarithm, whose coefficients beyond the linear term are nonnegative since $B\ge E$. The upper bound follows from $(1+z)^E\le(1-z)^{-E}$ coefficientwise.
+
+Take $a\le J_0\log d$ for a fixed large $J_0$. Whenever $|I/m-p|\le C_2\eta$, the upper estimate, summed over all first gaps, gives
+\[
+ K_a\le 2(m+1)\frac{[d(\gamma+C_4\eta)]^u}{u!}.
+\]
+Here $\binom{N+u-1}{u}\le (N+u)^u/u!$. Using only the early first gaps gives
+\[
+ K_a\ge \lfloor m/\log d\rfloor
+            \frac{[d(\gamma-C_4\eta)]^u}{u!}.
+\]
+On any partition $K_a\le2^a\binom da$, since fixing the labels fixes the marked block and deletion loses at most $a$ descents. In \eqref{insertmoment} the contribution from the exceptional event for $a\le J_0\log d$ is $o(1)$ by \eqref{idesconcentrate} and \eqref{appendbounds}, since $\sum_a\binom da(2/\lambda_k)^a\le\exp(2d/\lambda_k)$. The same crude estimates bound the tail $a>J_0\log d$ by $2\sum_{a>J_0\log d}(2ed/(a\lambda_k))^a=o(1)$ when $J_0$ is sufficiently large.
+
+For the upper bound in \eqref{insertmoment}, sum the upper estimates for $K_a$ against $2\lambda_k^{-a}$. This gives at most $O(d/\lambda_k)\exp(d(\gamma+C_4\eta)/\lambda_k)+o(1)$. For the lower bound put $Q=k(\gamma+C_3\eta)$ and $y=d(\gamma-C_4\eta)/Q$. Retain the single term $u=\lfloor y\rfloor$ (increase $J_0$ if needed). By the lower length comparison and the probability bound, its contribution is at least a positive constant times $(d/(Q\log d))\,y^u/u!$. Stirling's estimate gives $\log(y^u/u!)=y+O(\log(y+1))$. Since $\lambda_k=\gamma k+O(1)$ and $d/k=\Theta(\log d)$, the logarithms of these upper and lower estimates both equal $d/k+O(\sqrt{\log d})$. This proves \eqref{adjacentasym}.
+
+Finally $d/k-\log(k+1)$ decreases strictly with $k$, takes the value $O(\log\log d)$ at $D$, and has derivative of magnitude at least a constant times $\log d/D$ on $[D/21,9D]$. The ratio estimate gives the claimed signs on this interval outside the indicated window. Theorem~\ref{peakwindow} covers the remaining steps. The estimates leave the signs inside that smaller window unresolved.
+\end{proof}
+
+\subsection*{The signed sum in the central window}
+
+Let $B^0_{m,k}$ be the total weight of the partitions of $[m]$ into $k$ nonsingleton blocks with no unused labels. For $j=0,1,2$, let $A_{j,s}$ be the total weight obtained by starting in layer $P=s$ and adding $j$ ordered blocks, counting the weight of the result. In the notation above these three masses are $b_{d,k}\mathbb P_{d,k}(P=s)$ times $1,g_s,h_s$, respectively. Write $T_j=\sum_s A_{j,s}$ and $R_k=b_{d,k+1}/b_{d,k}$, with $d$ understood. The signed sum deciding whether $R_{k+1}\le1$ is $\sum_s((k+2)A_{1,s}-A_{2,s})$.
+
+\begin{theorem}\label{actuallayers}
+Fix $0<\alpha<\beta$ and $J>0$. Uniformly for $\alpha d/\log d\le k\le\beta d/\log d$, $j=0,1,2$ and $2j\le s\le J\log d$, as $d\to\infty$,
+\begin{equation}\label{layermass}
+ A_{j,s}\asymp B^0_{d,k}\binom ds\left(\frac{j+1}{k}\right)^s .
+\end{equation}
+The comparison constants may depend on $\alpha,\beta,J$. In particular, for $4\le s\le J\log d$ the ratio $h_s/g_s$ is between constant multiples of $(3/2)^s$. In this range the signed contribution is positive below $\log(k+2)/\log(3/2)-C$ and negative above $\log(k+2)/\log(3/2)+C$, for a suitable constant $C$.
+\end{theorem}
+\begin{proof}
+Delete the $s$ labels that were originally singletons. All three masses now have the same source, a partition of $[m]$, $m=d-s$, into $k$ nonsingleton blocks. For such a source with $I$ inverse descents put $N=2m-I$, so $m\le N\le2m$. We compare two ways to reinsert its missing labels.
+
+First consider the insertions counted by $A_{j,s}$. Insert $p$ singletons, then $j$ marked blocks in their prescribed order, of sizes $a_1,\ldots,a_j\ge2$, where $p+\sum a_i=s$. Each marked result can be reconstructed in exactly one way for its specified sizes, by deleting the inserted objects in reverse order and compressing the labels. Inserting strings of singletons in the $m+1$ gaps has relative weight sum
+\[
+ [z^p](1+z)^{m-k-I}(1-z)^{-(m+1)} .
+\]
+Indeed an occupied gap gains one inverse descent exactly when its right label is nonminimal and the original comparison was an ascent. End gaps give no gain. Each of the $I$ descents ends at one of the $m-k$ nonminima. By the coefficient bounds in the proof of Theorem~\ref{adjacentwindow}, the last coefficient is comparable to $N^p/p!$ uniformly: the linear coefficient in the logarithm is $N+1-k$, and $p(k+p)/m=O(1)$.
+
+Inserting a marked block of size $a\ge2$ also has relative weight sum comparable to $N^a/a!$, with constants independent of $a\le s$. To see this, let $i$ be the number of old labels preceding its minimum. In the gap calculation following \eqref{insertmoment}, $u=a-1$ and the sum of available and productive gaps lies between $N-2i-O(s+1)$ and $N-i+O(s+1)$. Indeed the first $i+1$ gaps are discarded, and the at most $s$ earlier insertions have changed the length and descent count by at most $s$ each. For the lower bound use the first $\lfloor m/(8a)\rfloor$ choices of $i$. Each contributes at least a constant times $N^u/u!$, since $a^2/m=o(1)$. For the upper bound each contributes at most $2(N+C_0(s+1)-i)^u/u!$. Summing these powers is bounded by their first term plus the integral from zero to $N+C_0(s+1)$ of $x^u$. After division by $u!$ this gives $O(N^a/a!)$, since $as/m=o(1)$. The factor two accounts for insertion of the minimum.
+
+Summing over the sizes gives a relative weight sum comparable to $(j+1)^sN^s/s!$. In the multinomial expansion only terms with each marked size at least two are retained. They have at least the fraction $(j+1)^{-2j}$ of the total for $s\ge2j$, by prescribing two occurrences of each marked symbol among the first $2j$ draws. Thus it remains to estimate the common moment $\sum_{\mathcal C}w(\mathcal C)N^s/s!$ over the sources.
+
+For the second insertion count, return the $s$ labels to the existing $k$ blocks as nonminima. We first bound the sum $V$ of the block minima in the source. With source probabilities $w/B^0_{m,k}$,
+\begin{equation}\label{minimass}
+ \mathbb P(V>C_1 k^2)\le e^{-k}
+\end{equation}
+for an absolute $C_1$. In the first-occurrence encoding of Lemma~\ref{firstepochs} there is now no singleton symbol. Write $\Lambda_i=(2^{1/i}-1)^{-1}$ for $i\ge1$ and $l_i$ for the number of unmarked entries after the $i$th mark and before the next (or the end). Then
+\[
+ V=k(k+1)/2+\sum_{i<k}(k-i)l_i .
+\]
+The word bound gives the total weight times $\exp(V/(2k))$ at most
+\[
+ 4^k e^{(k+1)/4}\Lambda_k^{m-k}
+ \prod_{i=1}^{k-1}\left(1-e^{(k-i)/(2k)}\Lambda_i/\Lambda_k\right)^{-1}.
+\]
+Since $\Lambda_i/\Lambda_k\le i/k$, the product is bounded by $\prod_{r=1}^{k-1}(1-e^{-r/(2k)})^{-1}\le(4k)^{k-1}/(k-1)!=e^{O(k)}$. The lower construction in Lemma~\ref{firstepochs}, using only the $k$ active symbols, yields $B^0_{m,k}\ge k!\Lambda_k^{m-2k}/2$. Thus $\mathbb E e^{V/(2k)}\le e^{O(k)}$, proving \eqref{minimass}. Even with weights $wN^s$ the exceptional fraction is at most $2^s e^{-k}=o(1)$.
+
+At an intermediate length $m'$ with descent count $I'$, set $N'=2m'-I'$ and denote the new sum of minima by $V'$. For each block compare insertion to the fixed position immediately below its terminal. Over all gaps this has relative weight sum $N'+1$, as in the proof of Theorem~\ref{adjacentwindow}. At most $\min U$ gaps are ineligible for insertion into $U$, and at most $2|U|$ gaps touch the block. Removing ineligible gaps costs at most $2\min U$, and changing the comparison in an eligible gap costs at most one. Therefore the total weight factor for one step lies between $k(N'+1)-2V'-2m'$ and $k(N'+1)+2m'$. For $s$ successive insertions $|N'-N|\le2s$ and $V'\le V+ks$. On the event $V\le C_1k^2$, every step has factor $kN(1+O(k/m+s/m+1/k))$. Its $s$-fold product is comparable to $(kN)^s$, since $sk/m=O(1)$, $s^2/m=o(1)$ and $s/k=o(1)$. The upper bound holds for all sources. Every choice of the reinserted set and final partition has $s!$ insertion orders, since the old minima and at least two old labels in every block are retained. Averaging and using \eqref{minimass}, the total reinserted weight with its chosen set is therefore comparable to $k^s\sum_{\mathcal C}w(\mathcal C)N^s/s!$.
+
+In reverse, each partition counted by $B^0_{d,k}$ has between $\binom{d-2k}{s}$ and $\binom ds$ admissible deletion sets. For the lower bound protect the two least labels of each block. These bounds are comparable because $sk/d=O(1)$. This evaluates the common moment and proves \eqref{layermass}. Dividing its estimates for $j=2$ and $j=1$ proves the assertions about signed layers.
+\end{proof}
+
+\begin{corollary}\label{narrowest}
+Uniformly in the range of Theorem~\ref{actuallayers},
+\[
+ \log R_k=d/k-\log(k+1)+O_{\alpha,\beta}(1).
+\]
+Let $\xi_d>0$ solve $\xi_d\log(\xi_d+1)=d$. Every local maximum and every return from decrease to increase lies within $O(d/(\log d)^2)$ of $\xi_d$ for large $d$. There is also an absolute $\rho\in(0,1)$ such that a ratio $R_k<\rho$ in the central window is followed only by ratios strictly below one.
+\end{corollary}
+\begin{proof}
+Choose $J$ large in Proposition~\ref{singletonlayers}. For $j=0,1,2$, the mass from $s>J\log d$ is $O(d^{-2}T_0)$, since $G\le1+G^2$. For the binomial weights in \eqref{layermass} the corresponding normalized tail is $o(1)$: its exponential moment at $2$ is at most $\exp((j+1)d/k)$, and $J$ can be increased. The normalized mass at $s<2j$ also tends to zero since $d/k\to\infty$. Summing \eqref{layermass} first at $j=0$ to bound $T_0$, and then at $j=1,2$, gives
+\begin{equation}\label{massfactors}
+ T_j=B^0_{d,k}(1+(j+1)/k)^d U_j,\qquad c\le U_j\le C .
+\end{equation}
+Here $U_j$ denotes the exact quotient and $c,C>0$ depend only on $\alpha,\beta$. Since $R_k=T_1/((k+1)T_0)$, the first assertion follows from $d\log(1+1/(k+1))=d/k+O(d/k^2)$. On $[d/(21\log d),9d/\log d]$ the function $f(k)=d/k-\log(k+1)$ decreases with derivative of magnitude at least a constant times $(\log d)^2/d$. Apply the ratio estimate there and Theorem~\ref{peakwindow} beyond its endpoints. Finally, if the error bound on this fixed interval is $C'$, then $R_i\le e^{2C'} R_k$ for all later $i$ in the interval by monotonicity of $f$. Taking $\rho=e^{-2C'-1}$ and using the decreasing tail proves the last assertion.
+\end{proof}
+
+There is a quantitative separation of the two masses being subtracted. Suppose $d/k-\log(k+1)=O(1)$ and put $s_*=\log(k+2)/\log(3/2)$. For some $\epsilon>0$,
+\[
+ \sum_{s\le s_*} A_{2,s}+\sum_{s>s_*}(k+2)A_{1,s}
+   = O(d^{-\epsilon})\big(T_2+(k+2)T_1\big).
+\]
+Indeed, up to $J\log d$, the law $A_{j,s}/T_j$ is bounded above by a constant times the binomial law with parameters $d$ and $(j+1)/(k+j+1)$ by \eqref{layermass} and \eqref{massfactors}. Its comparison law has mean $(j+1+o(1))d/k$, whereas $s_*=(1/\log(3/2)+o(1))d/k$. The constant $1/\log(3/2)$ lies strictly between two and three. The binomial exponential tail bound on the indicated side is therefore $\exp(-c d/k)=O(d^{-\epsilon})$ for each comparison law. Proposition~\ref{singletonlayers} handles the remaining tail. Hence the smaller layers supply almost all of the one-block mass and the larger layers almost all of the two-block mass even after weighting by the actual layer probabilities.
+
+The precision still required for a drop arbitrarily close to one can be stated exactly. From $R_{k+1}=T_2/((k+2)T_1)$ and \eqref{massfactors},
+\[
+ \frac{R_{k+1}}{R_k}
+ =\frac{k+1}{k+2}\left(1-\frac1{(k+2)^2}\right)^d
+      \frac{U_0U_2}{U_1^2}.
+\]
+For $R_k<1$ the necessary and sufficient upper bound on $U_0U_2/U_1^2$ for the next ratio to be at most one is the reciprocal of the explicit prefactor divided by $R_k$. As $R_k$ approaches one this allowance is $1+O(1/k+d/k^2+|1-R_k|)$ in the central range. The constant-factor bounds in \eqref{massfactors} do not establish this inequality. Full unimodality and log-concavity of the length rows remain unresolved here.
+
+\section{The extremal odd lengths}
+Let $\mathcal Q_j$ denote the Stirling permutations of $\{1,1,\ldots,j,j\}$, in which the letters between the two copies of any value are larger than that value. Set $A_j(v)=\sum_{\pi\in\mathcal Q_j}v^{\des(\pi)}$, counting only internal strict descents.
+
+\begin{corollary}\label{extreme}
+For $j\ge1$ the maximum number of runs in length $2j+1$ is $j+1$, and
+\begin{equation}\label{euler}
+ \sum_{h\ge0}f_{2j+1,j+1,h}u^h
+   = u^{2j-1}(1+u)\,A_j\!\left(\frac{1+u}{u}\right).
+\end{equation}
+In particular the total at this maximum is $2A_j(2)$.
+\end{corollary}
+\begin{proof}
+Each run after the first requires a block of length at least two. The suffix has length $2j$, so equality requires exactly $j$ blocks, each of length two. Taking $D_y=\{y\}$ for $y=1,\ldots,j$ attains the bound.
+
+For a chosen terminal $y$ there are $m-y+1$ choices for its preceding letter. Summing over the $j$ terminals gives $e_j(1,\ldots,m)$, the elementary symmetric polynomial. Expanding a rising factorial identifies this value with the unsigned Stirling number of the first kind $c(m+1,m+1-j)$. We take out-of-range entries to be zero. The first-kind diagonal identity of Gessel and Stanley~\cite[Eq.~(5) and Thm.~2.1]{GS} gives
+\[
+ H_j(z):=\sum_{m\ge0}e_j(1,\ldots,m)z^m
+ =\frac{z^{2j-1}A_j(1/z)}{(1-z)^{2j+1}}.
+\]
+Their descent count includes the final position. Thus the numerator in the series for $c(N,N-j)$ indexed by $N$ is $z^{2j}A_j(1/z)$. Passing to $N=m+1$ divides the series by $z$. By Theorem~\ref{main}, the desired polynomial is $(1-z)H_j(z)$ at $z=u/(1+u)$. This gives~\eqref{euler}, with a polynomial interpretation also at $u=0$.
+\end{proof}
+
+In fact the entire coefficient triangle is Lang's OEIS A112486~\cite{OEIS}. Its entry in row $j$, column $h-j$ is $f_{2j+1,j+1,h}$ for $j\le h\le 2j$. To see the identification directly, write $q_h=f_{2j+1,j+1,h}$. The binomial transform in Theorem~\ref{main} gives
+\[
+ \sum_{m\ge0}c(m+1,m+1-j)\frac{v^m}{m!}
+    = e^v\sum_{h=j}^{2j}q_h\frac{v^h}{h!},
+\]
+which is the defining diagonal expansion in that entry. The rankings supply a combinatorial interpretation of the column index.
+
+For $j=2$ the polynomial is $2u^2+5u^3+3u^4$. Thus among the ten extremal rankings on five competitors, two use three ranks, five use four, and three use five. At $u=1$ the first four totals, starting at $j=1$, are $2,10,82,938$. In the convention $E_2(j,i)$ of OEIS A340556, which counts the final position as a descent, the evaluation is $\sum_{i=1}^j2^iE_2(j,i)$. This gives the maximal column of \cite[Table~2 and Conj.~4.4]{BEHS} with the run index $j+1$ and Eulerian row $j$. The numerical sequence itself is OEIS A112487~\cite{OEIS}.
+
+\paragraph{Formal verification.}
+The accompanying Lean~4.19.0 development proves Lemma~\ref{blocks} from the definition of run heads, the finite-alphabet product, and the equality between the literal fixed-content word enumerator and the recurrence in Theorem~\ref{exact}. It also proves the full length-row support and the auxiliary-variable recurrence \eqref{lenrec}. Within the weighted partition model it verifies \eqref{fluctuations} and the signed layer identity by double counting. For Theorem~\ref{zeros} the formalization covers the local upper-half-plane calculation. The specialization and the asymptotic estimates of Section~\ref{lengthonly} use the proofs given in the text.
+
+\paragraph{Use of generative AI.}
+OpenAI Codex was used to develop the combinatorial arguments, draft the text and perform computational checks.
+
+\begin{thebibliography}{10}
+\enlargethispage{2\baselineskip}
+\raggedright
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{BEHS} K. Barrese, J. Elder, P. E. Harris and A. Simpson,
+Enumerating flat Fubini rankings, \emph{Art Discrete Appl. Math.} (2026).
+doi:10.26493/2590-9770.1883.9e1. Preprint arXiv:2504.06466.
+\bibitem{CC} G. Cerbai and A. Claesson, Caylerian polynomials,
+\emph{Discrete Math.} \textbf{347} (2024), Article 114177.
+doi:10.1016/j.disc.2024.114177.
+\bibitem{Claesson} A. Claesson, Generalized pattern avoidance,
+\emph{European J. Combin.} \textbf{22} (2001), 961--971.
+\bibitem{GS} I. Gessel and R. P. Stanley,
+Stirling polynomials, \emph{J. Combin. Theory Ser.~A} \textbf{24} (1978), 24--33.
+\bibitem{Hall} P. Hall, On representatives of subsets,
+\emph{J. London Math. Soc.} \textbf{10} (1935), 26--30.
+\bibitem{Kurtz} D. C. Kurtz, A sufficient condition for all the roots of a polynomial to be real,
+\emph{Amer. Math. Monthly} \textbf{99} (1992), 259--263.
+\bibitem{NRB} O. Nabawanda, F. Rakotondrajao and A. S. Bamunoba,
+Run distribution over flattened partitions, \emph{J. Integer Seq.}
+\textbf{23} (2020), Article 20.9.6.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, entries A338793 (P. D. Hanna, 2020), A112486 (W. Lang, 2005), A112487 and A340556,
+\texttt{https://oeis.org}.
+\bibitem{Pan} Q. Pan, Inversion-descent enumerators of
+$\underline{32}1$-avoiding permutations, arXiv:2608.30266 (2026).
+\bibitem{Stanley} R. P. Stanley, \emph{Enumerative Combinatorics}, Vol.~1,
+2nd ed., Cambridge University Press, 2012.
+\bibitem{Wagner} D. G. Wagner, Multivariate stable polynomials:
+theory and applications, \emph{Bull. Amer. Math. Soc.}
+\textbf{48} (2011), 53--84.
+\end{thebibliography}
+\end{document}
